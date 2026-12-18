@@ -6,6 +6,9 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
+import android.os.Handler
+import android.os.Looper
 import android.widget.RemoteViews
 
 /**
@@ -23,7 +26,13 @@ class PriorityWidget : AppWidgetProvider() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action == ACTION_CHECK) {
             val id = intent.getLongExtra(EXTRA_ID, -1)
-            if (id >= 0) ItemStore.setDone(context, id, true) // also refreshes the widget
+            if (id < 0) return
+            // The launcher animates the tick itself; let it play before the row leaves.
+            val pending = goAsync()
+            val app = context.applicationContext
+            Handler(Looper.getMainLooper()).postDelayed({
+                try { ItemStore.setDone(app, id, true) } finally { pending.finish() } // refreshes the widget
+            }, TICK_DELAY_MS)
             return
         }
         super.onReceive(context, intent)
@@ -33,6 +42,7 @@ class PriorityWidget : AppWidgetProvider() {
         private const val ACTION_CHECK = "io.github.striderape.bettertasks.CHECK"
         private const val ACTION_IGNORE = "io.github.striderape.bettertasks.IGNORE" // no-op tap
         private const val EXTRA_ID = "id"
+        private const val TICK_DELAY_MS = 450L
 
         fun updateAll(context: Context) {
             val manager = AppWidgetManager.getInstance(context)
@@ -59,20 +69,24 @@ class PriorityWidget : AppWidgetProvider() {
                 .setHasStableIds(true)
                 .setViewTypeCount(1)
             pending.forEach { item ->
+                // The whole row is one checkbox: the title is its label, the box its priority colour.
                 val row = RemoteViews(context.packageName, R.layout.widget_row).apply {
-                    setTextViewText(R.id.row_title, item.title)
-                    setInt(R.id.row_check, "setColorFilter", context.getColor(item.priority.colorRes))
-                    setOnClickFillInIntent(R.id.row_check, Intent().putExtra(EXTRA_ID, item.id))
+                    setTextViewText(R.id.row_check, item.title)
+                    setColorStateList(R.id.row_check, "setButtonTintList",
+                        ColorStateList.valueOf(context.getColor(item.priority.colorRes)))
+                    setCompoundButtonChecked(R.id.row_check, false)
+                    setOnCheckedChangeResponse(R.id.row_check,
+                        RemoteViews.RemoteResponse.fromFillInIntent(Intent().putExtra(EXTRA_ID, item.id)))
                 }
                 rows.addItem(item.id, row)
             }
 
             return RemoteViews(context.packageName, R.layout.widget).apply {
-                setTextViewText(R.id.count, context.getString(R.string.widget_count, pending.size))
+                setTextViewText(R.id.count, pending.size.toString())
                 setOnClickPendingIntent(R.id.header, activity(context, 1, MainActivity::class.java))
                 setOnClickPendingIntent(R.id.add, activity(context, 2, QuickAddActivity::class.java))
                 setRemoteAdapter(R.id.list, rows.build())
-                // Each row's check button fills in its item id and sends it back to this provider.
+                // Each row's checkbox fills in its item id and sends it back to this provider.
                 setPendingIntentTemplate(
                     R.id.list,
                     PendingIntent.getBroadcast(

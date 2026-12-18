@@ -1,28 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 48dp row: an 18dp checkbox centred in a 48dp touch target, then one line of text. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- One 48dp row that is all checkbox: tap anywhere on it and the box ticks (animated by the
+     launcher) before the row leaves. Box tinted by priority in code; text is the item's title. -->
+<CheckBox xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/row_check"
   android:layout_width="match_parent"
   android:layout_height="48dp"
+  android:background="?android:attr/selectableItemBackground"
+  android:ellipsize="end"
+  android:fontFamily="sans-serif"
   android:gravity="center_vertical"
-  android:orientation="horizontal">
-
-  <ImageView
-    android:id="@+id/row_check"
-    android:layout_width="48dp"
-    android:layout_height="48dp"
-    android:background="?android:attr/selectableItemBackgroundBorderless"
-    android:contentDescription="@string/check_off"
-    android:padding="15dp"
-    android:src="@drawable/ic_checkbox" />
-
-  <TextView
-    android:id="@+id/row_title"
-    android:layout_width="0dp"
-    android:layout_height="wrap_content"
-    android:layout_weight="1"
-    android:ellipsize="end"
-    android:fontFamily="sans-serif"
-    android:maxLines="1"
-    android:textColor="@color/widget_on_surface"
-    android:textSize="15sp" />
-</LinearLayout>
+  android:maxLines="1"
+  android:paddingStart="12dp"
+  android:paddingEnd="4dp"
+  android:textColor="@color/widget_on_surface"
+  android:textSize="15sp" />

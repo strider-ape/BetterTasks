@@ -48,12 +48,12 @@
         android:id="@+id/count"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:fontFamily="sans-serif-medium"
+        android:layout_marginTop="2dp"
+        android:fontFamily="sans-serif-light"
         android:includeFontPadding="false"
         android:maxLines="1"
         android:textColor="@color/widget_on_surface_variant"
-        android:textSize="16sp" />
+        android:textSize="40sp" />
     </LinearLayout>
 
     <ImageView
@@ -76,7 +76,7 @@
     android:divider="@null"
     android:dividerHeight="0dp"
     android:paddingTop="4dp"
-    android:paddingEnd="16dp"
+    android:paddingEnd="12dp"
     android:paddingBottom="8dp"
     android:scrollbars="none" />
 </LinearLayout>

@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A soft gradient rim in the wallpaper's accent tones around a plain surface. -->
+<!-- A gradient rim through the three priority colours around a plain Material You surface. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
   <item>
     <shape android:shape="rectangle">
       <gradient
         android:angle="315"
         android:startColor="@color/widget_rim_start"
+        android:centerColor="@color/widget_rim_center"
         android:endColor="@color/widget_rim_end" />
       <corners android:radius="@dimen/widget_radius" />
     </shape>
