@@ -67,7 +67,6 @@ object ItemStore {
 
     fun delete(context: Context, id: Long) = change(context) { list -> list.filterNot { it.id == id } }
 
-    fun clearDone(context: Context) = change(context) { list -> list.filterNot { it.done } }
 
     private fun change(context: Context, transform: (List<Item>) -> List<Item>) {
         init(context)

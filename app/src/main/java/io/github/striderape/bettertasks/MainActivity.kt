@@ -109,9 +109,10 @@ private fun MainScreen() {
             }
             if (done.isNotEmpty()) {
                 item(key = "done_header") {
+                    // No bulk clear: done items are removed one at a time from their edit dialog.
                     Row(
                         Modifier.fillMaxWidth().clickable { showDone = !showDone }
-                            .padding(start = 16.dp, end = 8.dp, top = 8.dp),
+                            .padding(horizontal = 16.dp, vertical = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
@@ -120,7 +121,6 @@ private fun MainScreen() {
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.weight(1f),
                         )
-                        TextButton(onClick = { ItemStore.clearDone(context) }) { Text(stringResource(R.string.clear)) }
                     }
                 }
                 if (showDone) {
