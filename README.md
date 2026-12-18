@@ -24,6 +24,12 @@ A tiny Android app for the priority items you might forget, with a home-screen w
   it (with Undo).
 - Long-press the app icon → **Add item** for a quick add dialog.
 
+## Download
+
+**[Get the latest APK from Releases](https://github.com/strider-ape/BetterTasks/releases/latest)**
+(2.3 MB, Android 12 or later). Each release lists the APK's SHA-256 and the signing certificate,
+so you can check the download. New versions install as updates over old ones.
+
 ## Build
 
 ```bash
