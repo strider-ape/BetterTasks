@@ -27,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 
 /** A small add dialog over the home screen, for the widget's + button and the app-icon shortcut. */
 class QuickAddActivity : ComponentActivity() {
@@ -84,6 +85,7 @@ private fun QuickAddDialog(onDismiss: () -> Unit, onAdd: (String, Priority) -> U
     )
 
     LaunchedEffect(Unit) {
+        delay(150) // the dialog's window must be attached and focusable first
         focus.requestFocus()
         keyboard?.show()
     }
