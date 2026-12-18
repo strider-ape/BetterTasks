@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -35,6 +36,9 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.Surface
+import androidx.compose.material3.SwipeToDismissBox
+import androidx.compose.material3.SwipeToDismissBoxValue
+import androidx.compose.material3.rememberSwipeToDismissBoxState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -82,6 +86,7 @@ private fun MainScreen() {
     val scope = rememberCoroutineScope()
     val checkedOff = stringResource(R.string.checked_off)
     val undo = stringResource(R.string.undo)
+    val deleted = stringResource(R.string.deleted)
 
     Scaffold(
         topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) },
@@ -109,7 +114,7 @@ private fun MainScreen() {
             }
             if (done.isNotEmpty()) {
                 item(key = "done_header") {
-                    // No bulk clear: done items are removed one at a time from their edit dialog.
+                    // No bulk clear: done items are removed one at a time, by swiping or from their edit dialog.
                     Row(
                         Modifier.fillMaxWidth().clickable { showDone = !showDone }
                             .padding(horizontal = 16.dp, vertical = 14.dp),
@@ -125,7 +130,16 @@ private fun MainScreen() {
                 }
                 if (showDone) {
                     items(done, key = { it.id }) { item ->
-                        ItemRow(item, onCheck = { ItemStore.setDone(context, item.id, false) }, onClick = { editing = item })
+                        SwipeToDelete(onDelete = {
+                            ItemStore.delete(context, item.id)
+                            scope.launch {
+                                snackbar.currentSnackbarData?.dismiss()
+                                val result = snackbar.showSnackbar(deleted, undo, duration = SnackbarDuration.Short)
+                                if (result == SnackbarResult.ActionPerformed) ItemStore.restore(context, item)
+                            }
+                        }) {
+                            ItemRow(item, onCheck = { ItemStore.setDone(context, item.id, false) }, onClick = { editing = item })
+                        }
                     }
                 }
             }
@@ -157,6 +171,31 @@ private fun EmptyState() {
             textAlign = TextAlign.Center,
         )
     }
+}
+
+/** Swipe either way to delete; the row slides off over a red delete strip. */
+@Composable
+private fun SwipeToDelete(onDelete: () -> Unit, content: @Composable () -> Unit) {
+    val state = rememberSwipeToDismissBoxState()
+    SwipeToDismissBox(
+        state = state,
+        onDismiss = { onDelete() },
+        backgroundContent = {
+            val toStart = state.dismissDirection == SwipeToDismissBoxValue.EndToStart
+            Row(
+                Modifier.fillMaxSize().background(MaterialTheme.colorScheme.errorContainer).padding(horizontal = 24.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = if (toStart) Arrangement.End else Arrangement.Start,
+            ) {
+                Icon(
+                    painterResource(R.drawable.ic_delete),
+                    contentDescription = stringResource(R.string.delete),
+                    tint = MaterialTheme.colorScheme.onErrorContainer,
+                )
+            }
+        },
+        content = { content() },
+    )
 }
 
 @Composable

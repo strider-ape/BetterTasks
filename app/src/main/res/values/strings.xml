@@ -17,6 +17,7 @@
   <string name="save">Save</string>
   <string name="cancel">Cancel</string>
   <string name="delete">Delete</string>
+  <string name="deleted">Deleted</string>
   <string name="priority_high">High</string>
   <string name="priority_medium">Medium</string>
   <string name="priority_low">Low</string>

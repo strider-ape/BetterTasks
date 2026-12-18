@@ -67,6 +67,11 @@ object ItemStore {
 
     fun delete(context: Context, id: Long) = change(context) { list -> list.filterNot { it.id == id } }
 
+    /** Puts a deleted item back as it was (for Undo). */
+    fun restore(context: Context, item: Item) = change(context) { list ->
+        if (list.any { it.id == item.id }) list else list + item
+    }
+
 
     private fun change(context: Context, transform: (List<Item>) -> List<Item>) {
         init(context)
