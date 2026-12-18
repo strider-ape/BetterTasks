@@ -1,0 +1,6 @@
+<resources>
+  <!-- Outer corner, rim width, and the inner corner that keeps the rim even (outer - rim). -->
+  <dimen name="widget_radius">26dp</dimen>
+  <dimen name="widget_rim">3dp</dimen>
+  <dimen name="widget_inner_radius">23dp</dimen>
+</resources>

@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-  <solid android:color="@color/widget_surface" />
-  <corners android:radius="@android:dimen/system_app_widget_background_radius" />
-</shape>
+<!-- A soft gradient rim in the wallpaper's accent tones around a plain surface. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+  <item>
+    <shape android:shape="rectangle">
+      <gradient
+        android:angle="315"
+        android:startColor="@color/widget_rim_start"
+        android:endColor="@color/widget_rim_end" />
+      <corners android:radius="@dimen/widget_radius" />
+    </shape>
+  </item>
+  <item
+    android:bottom="@dimen/widget_rim"
+    android:left="@dimen/widget_rim"
+    android:right="@dimen/widget_rim"
+    android:top="@dimen/widget_rim">
+    <shape android:shape="rectangle">
+      <solid android:color="@color/widget_surface" />
+      <corners android:radius="@dimen/widget_inner_radius" />
+    </shape>
+  </item>
+</layer-list>

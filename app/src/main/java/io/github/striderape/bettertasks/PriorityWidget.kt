@@ -6,6 +6,12 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Typeface
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ForegroundColorSpan
+import android.text.style.RelativeSizeSpan
+import android.text.style.StyleSpan
 import android.widget.RemoteViews
 
 /**
@@ -68,8 +74,8 @@ class PriorityWidget : AppWidgetProvider() {
             }
 
             return RemoteViews(context.packageName, R.layout.widget).apply {
-                setTextViewText(R.id.count, pending.size.toString())
-                setOnClickPendingIntent(R.id.header_text, activity(context, 1, MainActivity::class.java))
+                setTextViewText(R.id.title, title(context, pending.size))
+                setOnClickPendingIntent(R.id.title, activity(context, 1, MainActivity::class.java))
                 setOnClickPendingIntent(R.id.add, activity(context, 2, QuickAddActivity::class.java))
                 setRemoteAdapter(R.id.list, rows.build())
                 // Each row's check button fills in its item id and sends it back to this provider.
@@ -82,6 +88,20 @@ class PriorityWidget : AppWidgetProvider() {
                         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE,
                     ),
                 )
+            }
+        }
+
+        /** "Don't forget" with the count after it, small and muted. Its colour is a mid-tone
+         *  wallpaper neutral, so it reads on the light and the dark surface alike. */
+        private fun title(context: Context, count: Int): CharSequence {
+            val title = context.getString(R.string.widget_title)
+            return SpannableStringBuilder(title).append("\u2009").apply {
+                val start = length
+                append(count.toString())
+                setSpan(RelativeSizeSpan(0.6f), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                setSpan(StyleSpan(Typeface.NORMAL), start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                setSpan(ForegroundColorSpan(context.getColor(android.R.color.system_neutral2_500)),
+                    start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             }
         }
 
