@@ -9,7 +9,7 @@
   <string name="check_off">Check off</string>
   <string name="open_app">Open Better Tasks</string>
   <string name="empty_title">Nothing to remember</string>
-  <string name="empty_body">The widget stays hidden until you add something. Tap its empty spot on the home screen to add one.</string>
+  <string name="empty_body">The widget stays hidden until you add something here.</string>
   <string name="checked_off">Checked off</string>
   <string name="undo">Undo</string>
   <string name="done_section">Done (%d)</string>

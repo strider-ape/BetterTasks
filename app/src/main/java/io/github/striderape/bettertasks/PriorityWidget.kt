@@ -10,8 +10,8 @@ import android.widget.RemoteViews
 
 /**
  * Home-screen checklist of priority items. While nothing is left to check it draws an empty,
- * transparent layout, so only the wallpaper shows; tapping that empty spot opens quick add.
- * It comes back as soon as an item is added.
+ * transparent layout with no click handlers, so only the wallpaper shows. It comes back as soon as
+ * an item is added in the app.
  */
 class PriorityWidget : AppWidgetProvider() {
 
@@ -43,12 +43,8 @@ class PriorityWidget : AppWidgetProvider() {
 
         private fun build(context: Context): RemoteViews {
             val pending = ItemStore.pending(context)
-            if (pending.isEmpty()) {
-                // Invisible, but a tap anywhere on it still opens quick add.
-                return RemoteViews(context.packageName, R.layout.widget_hidden).apply {
-                    setOnClickPendingIntent(R.id.hidden_area, activity(context, 2, QuickAddActivity::class.java))
-                }
-            }
+            // Nothing to check: draw nothing. The first item is added in the app.
+            if (pending.isEmpty()) return RemoteViews(context.packageName, R.layout.widget_hidden)
 
             val rows = RemoteViews.RemoteCollectionItems.Builder()
                 .setHasStableIds(true)
