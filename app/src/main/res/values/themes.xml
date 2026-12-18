@@ -1,4 +1,17 @@
 <resources>
   <style name="Theme.BetterTasks" parent="android:Theme.Material.Light.NoActionBar" />
-  <style name="Theme.BetterTasks.Translucent" parent="android:Theme.Translucent.NoTitleBar" />
+
+  <!-- Quick add floats over the home screen: no window of its own to see, and transparent
+       system bars so the wallpaper shows edge to edge behind the dialog (the old Translucent
+       theme painted the status bar solid black). -->
+  <style name="Theme.BetterTasks.Translucent" parent="android:Theme.Material.NoActionBar">
+    <item name="android:windowIsTranslucent">true</item>
+    <item name="android:windowBackground">@android:color/transparent</item>
+    <item name="android:windowNoTitle">true</item>
+    <item name="android:backgroundDimEnabled">false</item>
+    <item name="android:statusBarColor">@android:color/transparent</item>
+    <item name="android:navigationBarColor">@android:color/transparent</item>
+    <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+    <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
+  </style>
 </resources>
