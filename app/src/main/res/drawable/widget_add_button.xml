@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material 3 small FAB: 40dp, 12dp corners, primary container. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+  android:color="@color/widget_on_primary_container">
+  <item>
+    <shape android:shape="rectangle">
+      <solid android:color="@color/widget_primary_container" />
+      <corners android:radius="12dp" />
+    </shape>
+  </item>
+</ripple>

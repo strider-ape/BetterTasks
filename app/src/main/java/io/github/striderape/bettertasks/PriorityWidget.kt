@@ -64,7 +64,7 @@ class PriorityWidget : AppWidgetProvider() {
 
             return RemoteViews(context.packageName, R.layout.widget).apply {
                 setTextViewText(R.id.count, pending.size.toString())
-                setOnClickPendingIntent(R.id.title, activity(context, 1, MainActivity::class.java))
+                setOnClickPendingIntent(R.id.header_text, activity(context, 1, MainActivity::class.java))
                 setOnClickPendingIntent(R.id.add, activity(context, 2, QuickAddActivity::class.java))
                 setRemoteAdapter(R.id.list, rows.build())
                 // Each row's check button fills in its item id and sends it back to this provider.

@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Layout grid: 16dp padding on every side; title and checkboxes share the 16dp start keyline.
+     Type: 16sp throughout (Material 3 title medium / body large), medium for the title only. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
   android:id="@android:id/background"
   android:layout_width="match_parent"
@@ -9,50 +11,55 @@
 
   <LinearLayout
     android:layout_width="match_parent"
-    android:layout_height="48dp"
+    android:layout_height="wrap_content"
     android:gravity="center_vertical"
-    android:orientation="horizontal">
+    android:orientation="horizontal"
+    android:paddingTop="16dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="8dp">
 
-    <TextView
-      android:id="@+id/title"
+    <LinearLayout
+      android:id="@+id/header_text"
       android:layout_width="0dp"
-      android:layout_height="match_parent"
+      android:layout_height="40dp"
       android:layout_weight="1"
       android:background="?android:attr/selectableItemBackground"
       android:contentDescription="@string/open_app"
-      android:ellipsize="end"
       android:gravity="center_vertical"
-      android:maxLines="1"
+      android:orientation="horizontal"
       android:paddingStart="16dp"
-      android:paddingEnd="8dp"
-      android:text="@string/widget_title"
-      android:textColor="@color/widget_text"
-      android:textSize="16sp"
-      android:textStyle="bold" />
+      android:paddingEnd="8dp">
 
-    <TextView
-      android:id="@+id/count"
-      android:layout_width="wrap_content"
-      android:layout_height="24dp"
-      android:background="@drawable/badge_bg"
-      android:gravity="center"
-      android:minWidth="24dp"
-      android:paddingStart="8dp"
-      android:paddingEnd="8dp"
-      android:textColor="@color/widget_badge_text"
-      android:textSize="13sp"
-      android:textStyle="bold" />
+      <TextView
+        android:id="@+id/title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
+        android:maxLines="1"
+        android:text="@string/widget_title"
+        android:textColor="@color/widget_on_surface"
+        android:textSize="16sp" />
+
+      <TextView
+        android:id="@+id/count"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:fontFamily="sans-serif"
+        android:textColor="@color/widget_on_surface_variant"
+        android:textSize="16sp" />
+    </LinearLayout>
 
     <ImageView
       android:id="@+id/add"
-      android:layout_width="48dp"
-      android:layout_height="48dp"
-      android:layout_marginStart="4dp"
-      android:background="?android:attr/selectableItemBackgroundBorderless"
+      android:layout_width="40dp"
+      android:layout_height="40dp"
+      android:background="@drawable/widget_add_button"
       android:contentDescription="@string/add_item"
-      android:padding="12dp"
+      android:padding="8dp"
       android:src="@drawable/ic_add"
-      android:tint="@color/widget_text" />
+      android:tint="@color/widget_on_primary_container" />
   </LinearLayout>
 
   <ListView
@@ -60,8 +67,8 @@
     android:layout_width="match_parent"
     android:layout_height="0dp"
     android:layout_weight="1"
+    android:clipToPadding="false"
     android:divider="@null"
     android:dividerHeight="0dp"
-    android:paddingBottom="8dp"
-    android:clipToPadding="false" />
+    android:paddingBottom="8dp" />
 </LinearLayout>
