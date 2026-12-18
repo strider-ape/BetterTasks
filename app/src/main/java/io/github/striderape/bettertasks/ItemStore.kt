@@ -67,9 +67,13 @@ object ItemStore {
 
     fun delete(context: Context, id: Long) = change(context) { list -> list.filterNot { it.id == id } }
 
-    /** Puts a deleted item back as it was (for Undo). */
+    /**
+     * Puts a deleted item back (for Undo), under a fresh id. The list keeps a swiped row's
+     * "dismissed" state by its id, so coming back under the old id would delete it again at once.
+     */
     fun restore(context: Context, item: Item) = change(context) { list ->
-        if (list.any { it.id == item.id }) list else list + item
+        val id = maxOf(list.maxOfOrNull { it.id } ?: 0, item.id) + 1
+        list + item.copy(id = id)
     }
 
 

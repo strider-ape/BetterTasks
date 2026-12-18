@@ -13,8 +13,8 @@ android {
         applicationId = "io.github.striderape.bettertasks"
         minSdk = 31 // RemoteViews collection items and Material You colors
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.1.1"
     }
 
     // Release key: release.jks + keystore.properties in the project root (both git-ignored;
@@ -36,7 +36,10 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8 strips the unused parts of Compose and the libraries: ~23 MB → a few MB.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = releaseSigning
         }
         // Same key as release, so a debug build installs over the released app.
