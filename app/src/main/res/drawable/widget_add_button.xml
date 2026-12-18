@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ripple xmlns:android="http://schemas.android.com/apk/res/android"
-  android:color="@color/widget_add_fg">
-  <item>
-    <shape android:shape="oval">
-      <solid android:color="@color/widget_add_bg" />
-    </shape>
-  </item>
-</ripple>
+<!-- 40dp circle drawn inside the + button's 48dp touch target (4dp inset on each side). -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android" android:inset="4dp">
+  <ripple android:color="@color/widget_add_fg">
+    <item>
+      <shape android:shape="oval">
+        <solid android:color="@color/widget_add_bg" />
+      </shape>
+    </item>
+  </ripple>
+</inset>

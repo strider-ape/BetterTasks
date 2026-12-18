@@ -1,25 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 40dp row: a light checkbox in a 40dp target, then one line of text that ends in "…". -->
+<!-- 48dp row: an 18dp checkbox centred in a 48dp touch target, then one line of text. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
   android:layout_width="match_parent"
-  android:layout_height="40dp"
+  android:layout_height="48dp"
   android:gravity="center_vertical"
   android:orientation="horizontal">
 
   <ImageView
     android:id="@+id/row_check"
-    android:layout_width="40dp"
-    android:layout_height="40dp"
+    android:layout_width="48dp"
+    android:layout_height="48dp"
     android:background="?android:attr/selectableItemBackgroundBorderless"
     android:contentDescription="@string/check_off"
-    android:padding="11dp"
+    android:padding="15dp"
     android:src="@drawable/ic_checkbox" />
 
   <TextView
     android:id="@+id/row_title"
     android:layout_width="0dp"
     android:layout_height="wrap_content"
-    android:layout_marginStart="4dp"
     android:layout_weight="1"
     android:ellipsize="end"
     android:fontFamily="sans-serif"
