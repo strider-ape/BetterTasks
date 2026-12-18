@@ -1,16 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One 48dp row that is all checkbox: tap anywhere on it and the box ticks (animated by the
-     launcher) before the row leaves. Box tinted by priority in code; text is the item's title. -->
-<CheckBox xmlns:android="http://schemas.android.com/apk/res/android"
-  android:id="@+id/row_check"
+<!-- Clean-lines row: a 1dp divider above (hidden on the first row), then a 48dp compound button
+     with a thin priority bar and the title. Tap anywhere: the bar turns into a tick, and the row
+     leaves a moment later. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
   android:layout_width="match_parent"
-  android:layout_height="48dp"
-  android:background="?android:attr/selectableItemBackground"
-  android:ellipsize="end"
-  android:fontFamily="sans-serif"
-  android:gravity="center_vertical"
-  android:maxLines="1"
-  android:paddingStart="12dp"
-  android:paddingEnd="4dp"
-  android:textColor="@color/widget_on_surface"
-  android:textSize="15sp" />
+  android:layout_height="wrap_content"
+  android:orientation="vertical">
+
+  <View
+    android:id="@+id/row_divider"
+    android:layout_width="match_parent"
+    android:layout_height="1dp"
+    android:background="@color/widget_divider" />
+
+  <CheckBox
+    android:id="@+id/row_check"
+    android:layout_width="match_parent"
+    android:layout_height="48dp"
+    android:background="?android:attr/selectableItemBackground"
+    android:button="@drawable/row_marker"
+    android:ellipsize="end"
+    android:fontFamily="sans-serif"
+    android:gravity="center_vertical"
+    android:maxLines="1"
+    android:paddingStart="0dp"
+    android:paddingEnd="4dp"
+    android:textColor="@color/widget_on_surface"
+    android:textSize="15sp" />
+</LinearLayout>

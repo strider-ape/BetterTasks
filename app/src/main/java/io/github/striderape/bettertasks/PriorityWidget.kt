@@ -9,6 +9,7 @@ import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Handler
 import android.os.Looper
+import android.view.View
 import android.widget.RemoteViews
 
 /**
@@ -40,7 +41,6 @@ class PriorityWidget : AppWidgetProvider() {
 
     companion object {
         private const val ACTION_CHECK = "io.github.striderape.bettertasks.CHECK"
-        private const val ACTION_IGNORE = "io.github.striderape.bettertasks.IGNORE" // no-op tap
         private const val EXTRA_ID = "id"
         private const val TICK_DELAY_MS = 450L
 
@@ -54,27 +54,21 @@ class PriorityWidget : AppWidgetProvider() {
 
         private fun build(context: Context): RemoteViews {
             val pending = ItemStore.pending(context)
-            // Nothing to check: draw nothing and swallow taps. Without a click handler the launcher
-            // would open the app on tap; this one goes to a broadcast that is ignored. The first
-            // item is added in the app.
-            if (pending.isEmpty()) {
-                return RemoteViews(context.packageName, R.layout.widget_hidden).apply {
-                    setOnClickPendingIntent(R.id.hidden_area, PendingIntent.getBroadcast(context, 1,
-                        Intent(context, PriorityWidget::class.java).setAction(ACTION_IGNORE),
-                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
-                }
-            }
+            // Nothing to check: draw nothing. The layout swallows taps silently (see widget_hidden.xml).
+            // The first item is added in the app.
+            if (pending.isEmpty()) return RemoteViews(context.packageName, R.layout.widget_hidden)
 
             val rows = RemoteViews.RemoteCollectionItems.Builder()
                 .setHasStableIds(true)
                 .setViewTypeCount(1)
-            pending.forEach { item ->
+            pending.forEachIndexed { index, item ->
                 // The whole row is one checkbox: the title is its label, the box its priority colour.
                 val row = RemoteViews(context.packageName, R.layout.widget_row).apply {
                     setTextViewText(R.id.row_check, item.title)
                     setColorStateList(R.id.row_check, "setButtonTintList",
                         ColorStateList.valueOf(context.getColor(item.priority.colorRes)))
                     setCompoundButtonChecked(R.id.row_check, false)
+                    setViewVisibility(R.id.row_divider, if (index == 0) View.GONE else View.VISIBLE)
                     setOnCheckedChangeResponse(R.id.row_check,
                         RemoteViews.RemoteResponse.fromFillInIntent(Intent().putExtra(EXTRA_ID, item.id)))
                 }

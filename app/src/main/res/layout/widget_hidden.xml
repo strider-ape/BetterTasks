@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Shown while there is nothing to check: draws nothing, and its tap goes to an ignored
-     broadcast so the launcher doesn't open the app either. The first item is added in the app. -->
+<!-- Shown while there is nothing to check: draws nothing. It is clickable with no click action,
+     so it swallows taps silently: no click sound, and the launcher doesn't open the app. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-  android:id="@+id/hidden_area"
   android:layout_width="match_parent"
   android:layout_height="match_parent"
   android:background="@android:color/transparent"
-  android:importantForAccessibility="no" />
+  android:clickable="true"
+  android:focusable="false"
+  android:importantForAccessibility="no"
+  android:soundEffectsEnabled="false" />

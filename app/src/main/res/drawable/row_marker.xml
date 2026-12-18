@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The row's "checkbox": a priority bar that turns into a tick when tapped. -->
+<animated-selector xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:id="@+id/done" android:drawable="@drawable/ic_row_done" android:state_checked="true" />
+  <item android:id="@+id/bar" android:drawable="@drawable/ic_row_bar" />
+  <transition android:fromId="@id/bar" android:toId="@id/done">
+    <animation-list android:oneshot="true">
+      <item android:drawable="@drawable/ic_row_bar" android:duration="60" />
+      <item android:drawable="@drawable/ic_row_done" android:duration="60" />
+    </animation-list>
+  </transition>
+</animated-selector>

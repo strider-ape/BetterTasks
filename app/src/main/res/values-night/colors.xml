@@ -7,4 +7,5 @@
   <color name="widget_rim_start">#D9575C</color>
   <color name="widget_rim_center">#D9A040</color>
   <color name="widget_rim_end">#4F8FE6</color>
+  <color name="widget_divider">@android:color/system_neutral1_800</color>
 </resources>
