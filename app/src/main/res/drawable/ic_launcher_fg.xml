@@ -1,16 +1,23 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
   android:width="108dp" android:height="108dp"
   android:viewportWidth="108" android:viewportHeight="108">
-  <path
-    android:fillColor="#00000000"
-    android:pathData="M54,32a22,22 0 1,1 0,44a22,22 0 1,1 0,-44z"
-    android:strokeColor="#FFFFFFFF"
-    android:strokeWidth="5" />
-  <path
-    android:fillColor="#00000000"
-    android:pathData="M44,55l7,7l14,-15"
-    android:strokeColor="#FFFFFFFF"
-    android:strokeLineCap="round"
-    android:strokeLineJoin="round"
-    android:strokeWidth="5" />
+  <!-- Checkbox with the check mark breaking out of its top-right corner.
+       Scaled to 0.9 so the check's tip stays inside round icon masks. -->
+  <group
+    android:pivotX="54" android:pivotY="54"
+    android:scaleX="0.9" android:scaleY="0.9">
+    <path
+      android:fillColor="#00000000"
+      android:pathData="M68,33H40a8,8 0,0 0,-8 8v28a8,8 0,0 0,8 8h28a8,8 0,0 0,8 -8V56"
+      android:strokeColor="#FFFFFFFF"
+      android:strokeLineCap="round"
+      android:strokeWidth="5" />
+    <path
+      android:fillColor="#00000000"
+      android:pathData="M43,52l11,11 26,-28"
+      android:strokeColor="#FFFFFFFF"
+      android:strokeLineCap="round"
+      android:strokeLineJoin="round"
+      android:strokeWidth="7" />
+  </group>
 </vector>
