@@ -10,7 +10,7 @@ import android.widget.RemoteViews
 
 /**
  * Home-screen checklist of priority items. While nothing is left to check it draws an empty,
- * transparent layout with no click handlers, so only the wallpaper shows. It comes back as soon as
+ * transparent layout whose taps do nothing, so only the wallpaper shows. It comes back as soon as
  * an item is added in the app.
  */
 class PriorityWidget : AppWidgetProvider() {
@@ -31,6 +31,7 @@ class PriorityWidget : AppWidgetProvider() {
 
     companion object {
         private const val ACTION_CHECK = "io.github.striderape.bettertasks.CHECK"
+        private const val ACTION_IGNORE = "io.github.striderape.bettertasks.IGNORE" // no-op tap
         private const val EXTRA_ID = "id"
 
         fun updateAll(context: Context) {
@@ -43,8 +44,16 @@ class PriorityWidget : AppWidgetProvider() {
 
         private fun build(context: Context): RemoteViews {
             val pending = ItemStore.pending(context)
-            // Nothing to check: draw nothing. The first item is added in the app.
-            if (pending.isEmpty()) return RemoteViews(context.packageName, R.layout.widget_hidden)
+            // Nothing to check: draw nothing and swallow taps. Without a click handler the launcher
+            // would open the app on tap; this one goes to a broadcast that is ignored. The first
+            // item is added in the app.
+            if (pending.isEmpty()) {
+                return RemoteViews(context.packageName, R.layout.widget_hidden).apply {
+                    setOnClickPendingIntent(R.id.hidden_area, PendingIntent.getBroadcast(context, 1,
+                        Intent(context, PriorityWidget::class.java).setAction(ACTION_IGNORE),
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
+                }
+            }
 
             val rows = RemoteViews.RemoteCollectionItems.Builder()
                 .setHasStableIds(true)

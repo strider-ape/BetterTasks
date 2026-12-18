@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Shown while there is nothing to check: draws nothing and has no click handler, so only the
-     wallpaper shows. The first new item is added in the app; then the widget appears. -->
+<!-- Shown while there is nothing to check: draws nothing, and its tap goes to an ignored
+     broadcast so the launcher doesn't open the app either. The first item is added in the app. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:id="@+id/hidden_area"
   android:layout_width="match_parent"
   android:layout_height="match_parent"
-  android:background="@android:color/transparent" />
+  android:background="@android:color/transparent"
+  android:importantForAccessibility="no" />

@@ -7,7 +7,7 @@ A tiny Android app for the priority items you might forget, with a home-screen w
 - The widget shows a checklist with a + button. Tap a circle to check an item off.
 - When everything is checked off, the widget draws nothing, so only your wallpaper shows.
   It comes back as soon as you add something in the app. Its space on the home screen stays
-  reserved; tapping it just opens the app (the launcher does that for a widget with nothing to tap).
+  reserved, and tapping it does nothing.
 - Long-press the app icon → **Add item** for a quick add dialog.
 
 ## Build
