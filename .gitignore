@@ -1,0 +1,10 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+# Release signing: never commit (backup in Drive: Projects/Better Tasks Signing Keys/)
+keystore.properties
+*.jks
+*.keystore

@@ -1,0 +1,4 @@
+<resources>
+  <style name="Theme.BetterTasks" parent="android:Theme.Material.Light.NoActionBar" />
+  <style name="Theme.BetterTasks.Translucent" parent="android:Theme.Translucent.NoTitleBar" />
+</resources>
